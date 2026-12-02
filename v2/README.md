@@ -6,6 +6,20 @@ I designed the car, controller and charging dock as three assemblies. Four custo
 
 [![V2 chassis with body removed, showing the front light strip, steering gear, stacked electronics and suspension](images/chassis.webp)](images/chassis.webp)
 
+## From joystick to wheel
+
+Follow a steering command through three of the four boards. The handheld ATmega reads the joystick. The receiver on the car picks up the radio command and passes it to the FPGA board. At the front axle, the servo turns a pinion that slides the steering rack. Throttle commands follow the same radio path and reach the brushless motors through the power stages on the FPGA board.
+
+```mermaid
+flowchart TD
+    TX["Handheld controller · ATmega"] -->|nRF24L01 radio| RX["Vehicle receiver · ATmega"]
+    RX -->|Drive commands| FPGA["Motor-control board · MachXO2"]
+    FPGA -->|Propulsion| MOT["Four BLDC motors"]
+    FPGA -->|Steering| SERVO["Servo and steering rack"]
+```
+
+The fourth PCB sits in the [charging dock](#charging-dock). It monitors the battery during charging and shows its status on the OLED. During driving, feedback comes from the handheld speaker, so I can hear a drive-mode change while keeping my eyes on the car.
+
 ## System features
 
 | Function | What it does |
@@ -30,7 +44,7 @@ The controller PCB carries the Arduino Nano-compatible ATmega microcontroller, b
 
 ## Vehicle electronics
 
-The upper board receives the driver's commands. Its two seven-segment displays and microSD interface are visible beside the radio. The lower board carries the MachXO2 FPGA and the motor power stages. This layout puts the radio and user-facing peripherals on one board and the steering and propulsion outputs on the other.
+In the chassis view above, the easiest way to identify the upper receiver board is its pair of seven-segment displays beside the radio. The microSD interface sits behind them. Directly underneath, the MachXO2 board carries the motor power stages. In the board view below, the motor-phase terminals run along both edges.
 
 | Receiver PCB · connector layout | Receiver PCB · assembled |
 | --- | --- |

@@ -1,8 +1,8 @@
 # Tesla Cybertruck RC
 
-I built a radio-controlled Cybertruck with a handheld controller and a charging dock. In the current car, a custom receiver board handles the radio link and a second board uses a Lattice MachXO2 FPGA to drive four brushless motors and the steering servo. The controller and dock each have their own PCB, bringing the system to **four custom boards**.
+I’m Riccardo Comi. I designed the 3D models and wrote the code for this radio-controlled Cybertruck, its handheld controller and its charging dock. The project grew from a working prototype into a second-generation system with **four custom PCBs**. On the V2 car, an nRF24L01 receiver takes the driver’s commands and a Lattice MachXO2 FPGA controls four brushless motors and the steering servo.
 
-**[Explore the V2 hardware](v2/README.md)** · **[Rotate the car in 3D](v2/models/car.stl)** · **[See the V1 prototype and videos](v1/README.md)**
+**[Watch the V1 prototype](https://github.com/user-attachments/assets/165a9261-d80f-4ecc-b4b2-d489e3054828)** · **[Rotate the V2 car in 3D](v2/models/car.stl)** · **[Follow a V2 drive command](v2/README.md#from-joystick-to-wheel)**
 
 | The V2 Cybertruck | Under the body |
 | --- | --- |
@@ -26,4 +26,6 @@ The two joysticks control throttle and steering. From the handheld unit I can ar
 | Charging interface | Arduino GIGA R1 station with charging profiles and a two-page display | Custom 4S dock with OLED and individual-cell feedback |
 | Project files | [Build photos, demo videos, CAD and firmware](v1/README.md) | [Complete feature list, four board close-ups and CAD downloads](v2/README.md) |
 
-Built by **Riccardo Comi**. If you have a question about the electronics, firmware or mechanical design, [open a project question on GitHub](https://github.com/rcomi25/Tesla-Cybertruck-RC/issues/new).
+To follow the implementation in code, start with the V1 [transmitter sketch](v1/transmitter.ino), then the [receiver sketch](v1/receiver.ino) and the [FPGA motor and servo outputs](v1/car.vhdl). For the current build, the [V2 CAD index](v2/README.md#explore-the-cad) includes the three assemblies and all four boards.
+
+Questions about the electronics, firmware or mechanical design? [Ask me on GitHub](https://github.com/rcomi25/Tesla-Cybertruck-RC/issues/new).
