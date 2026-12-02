@@ -1,27 +1,29 @@
 # Tesla Cybertruck RC
 
-A radio-controlled Cybertruck built by Riccardo Comi. The second version brings together four custom PCBs, a handheld radio controller, a charging dock and an FPGA that drives the brushless motors and steering servo.
+I built a radio-controlled Cybertruck with a handheld controller and a charging dock. In the current car, a custom receiver board handles the radio link and a second board uses a Lattice MachXO2 FPGA to drive four brushless motors and the steering servo. The controller and dock each have their own PCB, bringing the system to **four custom boards**.
 
-[![CAD rendering of the V2 car with the wheels, body and radio antenna visible](v2/images/car.jpg)](v2/models/car.stl)
+**[Explore the V2 hardware](v2/README.md)** · **[Rotate the car in 3D](v2/models/car.stl)** · **[See the V1 prototype and videos](v1/README.md)**
 
-**[Explore V2 and its four PCBs](v2/README.md)** · **[Rotate the car in 3D](v2/models/car.stl)** · **[See the original V1 build and videos](v1/README.md)**
-
-## From the joystick to the wheels
-
-The handheld controller sends steering and drive commands over an nRF24L01 radio link. The receiver lives on one board inside the car. A second board carries a Lattice MachXO2 FPGA that controls the steering servo and BLDC motors. In a range test with the V2 hardware, I verified communication at up to **100 m**.
-
-| Handheld RF controller | Charging dock |
+| The V2 Cybertruck | Under the body |
 | --- | --- |
-| [![V2 handheld controller with its antenna and joysticks](v2/images/controller.jpg)](v2/models/controller.stl) | [![V2 charging dock with OLED and push buttons](v2/images/charger.jpg)](v2/models/charger.stl) |
-| A speaker confirms drive mode and motor arming. [Inspect the controller PCB](v2/models/controller-pcb.stl) | The OLED shows battery data and charging status. [Inspect the charger PCB](v2/models/charger-pcb.stl) |
+| [![Cybertruck body, wheels and roof antenna](v2/images/car.webp)](v2/models/car.stl) | [![Open chassis showing the steering rack, electronics stack and suspension](v2/images/chassis.webp)](v2/images/chassis.webp) |
 
-## Project history
+## Driving and charging
 
-| Version | Explore |
+The two joysticks control throttle and steering. From the handheld unit I can arm or disable the motors and select four-wheel or two-wheel drive. A speaker confirms the selection while I watch the car. I verified the V2 radio link at **100 m**. The front NeoPixel strip also runs a light show.
+
+| Handheld controller | 4S charging dock |
 | --- | --- |
-| [V1 · Original prototype](v1/README.md) | Original project notes, CFD and CAD views, hardware photos, demo videos, STEP archive, Arduino sketches and VHDL source. |
-| [V2 · Current car](v2/README.md) | Three CAD assemblies, four board views, the working prototype and its two planned software features. |
+| [![Two-stick controller with external antenna and speaker grille](v2/images/controller.webp)](v2/models/controller.stl) | [![Charging dock with OLED window and four control buttons](v2/images/dock.webp)](v2/models/charger.stl) |
+| Custom ATmega-based transmitter with an nRF24L01 radio. [Explore the controls](v2/README.md#handheld-controller) | Accepts a 20 V, 5 A supply via USB-C PD, barrel jack or terminal block. An OLED shows battery and charging status. [Explore the charger](v2/README.md#charging-dock) |
 
-## Contact
+## Two generations of hardware
 
-Questions about the board design, FPGA or mechanical assembly? [Open a project question on GitHub](https://github.com/rcomi25/Tesla-Cybertruck-RC/issues/new).
+| | V1 · Original prototype | V2 · Current build |
+| --- | --- | --- |
+| Driver interface | Steering-wheel-shaped controller, two joysticks and mode LEDs | Handheld twin-stick controller with audible drive and arming cues |
+| Vehicle electronics | Arduino Nano receiver, logic-level adapter, FPGA and motor controller | Stacked receiver and FPGA motor-control PCBs |
+| Charging interface | Arduino GIGA R1 station with charging profiles and a two-page display | Custom 4S dock with OLED and individual-cell feedback |
+| Project files | [Build photos, demo videos, CAD and firmware](v1/README.md) | [Complete feature list, four board close-ups and CAD downloads](v2/README.md) |
+
+Built by **Riccardo Comi**. If you have a question about the electronics, firmware or mechanical design, [open a project question on GitHub](https://github.com/rcomi25/Tesla-Cybertruck-RC/issues/new).

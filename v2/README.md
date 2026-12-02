@@ -1,46 +1,69 @@
-# V2 · Car, controller and charging dock
+# V2 · Inside the Cybertruck RC
 
-[Project overview](../README.md) · [Original V1 build](../v1/README.md)
+[Project overview](../README.md) · [V1 prototype](../v1/README.md) · [CAD downloads](#explore-the-cad)
 
-I created the 3D models for this project and wrote the vehicle, controller and FPGA code without generative AI. The images on this page are renders of the V2 STEP assemblies. Select any model link to rotate the part on GitHub.
+I designed the car, controller and charging dock as three assemblies. Four custom PCBs share the work of radio communication, motor control and charging. I created the 3D models and wrote the project code without generative AI.
 
-## Radio and vehicle control
+[![V2 chassis with body removed, showing the front light strip, steering gear, stacked electronics and suspension](images/chassis.webp)](images/chassis.webp)
 
-I split the onboard electronics across two PCBs. The receiver board uses an integrated Arduino Nano-compatible microcontroller and an nRF24L01 radio. The second board uses a Lattice MachXO2 FPGA to control the steering servo and the brushless DC motors.
+## System features
 
-The handheld controller has its own PCB with an integrated ATmega microcontroller and an nRF24L01. Its speaker lets me hear when the motors are armed or switched off, and whether four-wheel or two-wheel drive is selected. I verified radio operation at distances up to **100 m** with this version.
-
-| Receiver PCB | FPGA and motor-control PCB |
+| Function | What it does |
 | --- | --- |
-| [![Receiver PCB with radio module, antenna and displays](images/receiver-pcb.jpg)](models/receiver-pcb.stl) | [![Motor-control PCB with FPGA and power electronics](images/fpga-pcb.jpg)](models/fpga-pcb.stl) |
-| [Rotate the receiver board](models/receiver-pcb.stl) | [Rotate the FPGA board](models/fpga-pcb.stl) |
+| Throttle and steering | Two joysticks set propulsion and steering over the radio link. The FPGA controls the four BLDC motors and the steering servo. The servo turns a pinion that moves the front steering rack. |
+| Selectable drive | The driver can select four-wheel drive or two-wheel drive and arm or disable the motors from the controller. |
+| Audible feedback | The handheld speaker announces changes of drive mode and motor arming state with sound cues. |
+| Radio range | The controller and vehicle communicate through nRF24L01 modules with external antennas. I verified operation at up to **100 m** on V2. |
+| Lighting | A front-mounted NeoPixel strip runs the vehicle's light show. |
+| Battery charging | The dock charges the 4S LiPo pack and provides charge feedback for an individual cell. It accepts USB-C Power Delivery, a barrel jack or a terminal-block supply. The specified input is **20 V at 5 A**. |
+| Local charging display | The dock's OLED shows battery data and charging status. Four buttons sit next to the display. |
+
+## Handheld controller
+
+The controller PCB carries the Arduino Nano-compatible ATmega microcontroller, both joysticks, switches and pushbuttons. The external antenna and speaker are integrated into the enclosure so the driver can keep both hands on the controls.
+
+| Control layout | Populated board |
+| --- | --- |
+| [![Top view with joystick axes, toggle switches and pushbuttons](images/controller-top.webp)](images/controller-top.webp) | [![Angled view of the controller PCB with joysticks and radio antenna](images/controller-angle.webp)](models/controller-pcb.stl) |
+
+[Rotate the assembled controller](models/controller.stl) · [Rotate the controller PCB](models/controller-pcb.stl)
+
+## Vehicle electronics
+
+The upper board receives the driver's commands. Its two seven-segment displays and microSD interface are visible beside the radio. The lower board carries the MachXO2 FPGA and the motor power stages. This layout puts the radio and user-facing peripherals on one board and the steering and propulsion outputs on the other.
+
+| Receiver PCB · connector layout | Receiver PCB · assembled |
+| --- | --- |
+| [![Receiver from above with the two displays, microSD socket, radio and antenna connector](images/receiver-top.webp)](images/receiver-top.webp) | [![Assembled receiver in perspective, showing the radio daughterboard and power components](images/receiver-angle.webp)](models/receiver-pcb.stl) |
+
+[![FPGA motor-control board with power devices along both edges, motor-phase terminals and JTAG header](images/fpga-board.webp)](models/fpga-pcb.stl)
+
+[Inspect the receiver in 3D](models/receiver-pcb.stl) · [Inspect the FPGA board in 3D](models/fpga-pcb.stl)
 
 ## Charging dock
 
-The dock accepts a **20 V / 5 A** supply through USB-C Power Delivery, a barrel connector or a terminal block. During charging, it provides feedback for an individual cell. The OLED displays battery data and charge status.
-
-| Charger PCB | Handheld controller PCB |
+| Enclosure and controls | Charger PCB |
 | --- | --- |
-| [![Charger PCB with power connectors and populated components](images/charger-pcb.jpg)](models/charger-pcb.stl) | [![Controller PCB showing the two joysticks and switches](images/controller-pcb.jpg)](models/controller-pcb.stl) |
-| [Rotate the charger board](models/charger-pcb.stl) | [Rotate the controller board](models/controller-pcb.stl) |
+| [![Dock marked 100 W 4S with four buttons and an OLED window](images/dock.webp)](models/charger.stl) | [![Charger board with terminal blocks, USB-C connector and battery connections](images/charger-board.webp)](models/charger-pcb.stl) |
 
-## Mechanical assemblies
+The **100 W** marking corresponds to the **20 V × 5 A input rating**. The OLED lets the operator check the battery at the dock while it charges.
 
-The car model places the battery, steering mechanism, four wheel assemblies and both onboard PCBs in the chassis. Open a lightweight STL to inspect the exterior or download the corresponding STEP archive to explore the component hierarchy in CAD. The STL files are simplified assembly previews in millimetres.
+## Expansion and planned software
 
-| Assembly | Interactive preview | Original STEP |
+| Hardware | Intended feature | Status |
 | --- | --- | --- |
-| Vehicle | [Rotate the car](models/car.stl) | [Car.step · ZIP](cad/Car.zip) |
-| Handheld controller | [Rotate the controller](models/controller.stl) | [RF_Controller.step · ZIP](cad/RF_Controller.zip) |
-| Charging dock | [Rotate the dock](models/charger.stl) | [Charger.step · ZIP](cad/Charger.zip) |
+| Two seven-segment displays on the receiver | Show vehicle speed on the car | Hardware present. Speed readout is planned. |
+| Onboard accelerometer | Use measured acceleration to stabilize the car in turns | Software integration is planned. |
+| Vehicle speaker connection and microSD interface | Play music or sound effects from the car | Optional expansion. The handheld controller already provides its own audible status cues. |
 
-## Prototype status
+## Explore the CAD
 
-The current build drives and steers, supports motor arming and drive-mode selection, runs the NeoPixel light show and charges the battery at the dock. The car also has provision for a speaker and an SD card for future music or sound effects. The audible drive and arming cues already run on the handheld controller.
+Select an STL to rotate the assembly directly on GitHub. The ZIP downloads contain the original STEP assemblies for inspecting individual components in CAD.
 
-Two software features remain on my list:
-
-- Display vehicle speed on the two seven-segment displays.
-- Use accelerometer readings to stabilize the vehicle in turns.
+| Assembly | 3D preview | STEP download |
+| --- | --- | --- |
+| Vehicle | [Car](models/car.stl) · [Receiver PCB](models/receiver-pcb.stl) · [FPGA PCB](models/fpga-pcb.stl) | [Car.step](cad/Car.zip) |
+| Handheld controller | [Controller](models/controller.stl) · [Controller PCB](models/controller-pcb.stl) | [RF_Controller.step](cad/RF_Controller.zip) |
+| Charging dock | [Dock](models/charger.stl) · [Charger PCB](models/charger-pcb.stl) | [Charger.step](cad/Charger.zip) |
 
 [Ask a technical question about V2](https://github.com/rcomi25/Tesla-Cybertruck-RC/issues/new)
