@@ -75,15 +75,15 @@ In the chassis view above, the easiest way to identify the upper receiver board 
 
 ## Electronics simulations
 
-These images come from the project presentation. The **10 A** and **5 A** labels identify the scenarios shown there. They are **simulation conditions, not measured currents or hardware qualification results**. The repository includes the screenshots, not the original simulation projects.
+The **10 A** and **5 A** values are simulation conditions, not measured currents or hardware qualification results. The repository includes screenshots, not the editable simulation files.
 
 | FPGA motor-control PCB · 10 A scenario | Alternate view of the same scenario |
 | --- | --- |
-| [![FPGA motor-control PCB simulation, first view, from the 10 A slide](images/presentation/fpga-power-simulation-front.webp)](images/presentation/fpga-power-simulation-front.webp) | [![FPGA motor-control PCB simulation, second view, from the 10 A slide](images/presentation/fpga-power-simulation-back.webp)](images/presentation/fpga-power-simulation-back.webp) |
+| [![FPGA motor-control PCB simulation at 10 A, first view](images/presentation/fpga-power-simulation-front.webp)](images/presentation/fpga-power-simulation-front.webp) | [![FPGA motor-control PCB simulation at 10 A, second view](images/presentation/fpga-power-simulation-back.webp)](images/presentation/fpga-power-simulation-back.webp) |
 
-**Charging PCB · 5 A scenario in the presentation**
+**Charging PCB · 5 A scenario**
 
-[![Charger PCB simulation screenshot from the 5 A slide](images/presentation/charger-power-simulation.webp)](images/presentation/charger-power-simulation.webp)
+[![Charger PCB simulation at 5 A](images/presentation/charger-power-simulation.webp)](images/presentation/charger-power-simulation.webp)
 
 ## Charging dock
 
@@ -95,7 +95,7 @@ The **100 W** marking corresponds to the **20 V × 5 A input rating**. The OLED 
 
 ## Charger OLED interface
 
-The presentation shows the welcome screen, the menu with charging off, and the menu with charging controls available. The **Data** pages show input voltage (VBUS), battery voltage, and current. A separate screen shows the charging-speed setting.
+The OLED shows a welcome screen at startup and separate menus for when charging is off and when charging controls are available. The **Data** pages show input voltage (VBUS), battery voltage, and current. A separate screen shows the charging-speed setting.
 
 | Welcome | Charging off | Charging menu |
 | --- | --- | --- |
@@ -105,7 +105,7 @@ The presentation shows the welcome screen, the menu with charging off, and the m
 | --- | --- | --- | --- |
 | [![OLED showing VBUS and battery voltage](images/presentation/oled-voltage-data.webp)](images/presentation/oled-voltage-data.webp) | [![OLED showing current and VBUS voltage](images/presentation/oled-current-data.webp)](images/presentation/oled-current-data.webp) | [![OLED showing a charge-speed setting of 60 percent](images/presentation/oled-speed-setting.webp)](images/presentation/oled-speed-setting.webp) | [![OLED summary with VBUS, current, charging state and battery voltage](images/presentation/oled-summary.webp)](images/presentation/oled-summary.webp) |
 
-Values shown on the screens are examples from the presentation.
+The screenshots show example readings.
 
 ## Expansion and planned software
 
