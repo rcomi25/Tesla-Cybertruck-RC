@@ -1,10 +1,16 @@
 # V2 · Inside the Cybertruck RC
 
-[Project overview](../README.md) · [V1 prototype](../v1/README.md) · [CAD downloads](#explore-the-cad)
+[Project overview](../README.md) · [V1 prototype](../v1/README.md) · [CAD downloads](#explore-the-cad) · [PCB simulations](#electronics-simulations) · [Charger OLED](#charger-oled-interface)
 
 I designed the car, controller and charging dock as three assemblies. I designed all four custom PCBs in Altium Designer. The boards share the work of radio communication, motor control and charging. I created the 3D models and wrote the project code without generative AI.
 
 [![V2 chassis with body removed, showing the front light strip, steering gear, stacked electronics and suspension](images/chassis.webp)](images/chassis.webp)
+
+## Mechanical design
+
+| Front axle and steering | Rear suspension |
+| --- | --- |
+| [![Front axle CAD render with steering servo and wheels](images/presentation/front-axle.webp)](images/presentation/front-axle.webp) | [![Rear axle CAD render with paired suspension dampers](images/presentation/rear-suspension.webp)](images/presentation/rear-suspension.webp) |
 
 ## From joystick to wheel
 
@@ -24,10 +30,10 @@ The fourth PCB sits in the [charging dock](#charging-dock). It monitors the batt
 
 | Board | Copper layers | Role |
 | --- | ---: | --- |
-| [Main FPGA board](#vehicle-electronics) | 6 | Lattice MachXO2 motor and steering control board |
-| [Charging board](#charging-dock) | 4 | 4S charging dock with USB-C Power Delivery input |
-| [Vehicle receiver board](#vehicle-electronics) | 2 | Receives nRF24L01 radio commands and passes them to the FPGA |
-| [Handheld controller board](#handheld-controller) | 2 | Reads the driver’s inputs and transmits the commands |
+| [Main FPGA board](#vehicle-electronics) | 6 | Lattice MachXO2-7000HE with a 50 MHz oscillator; motor and steering control |
+| [Charging board](#charging-dock) | 4 | ATmega328PB-based 4S charging dock with USB-C Power Delivery input |
+| [Vehicle receiver board](#vehicle-electronics) | 2 | ATmega328PB receives nRF24L01 commands and passes them to the FPGA |
+| [Handheld controller board](#handheld-controller) | 2 | ATmega328PB reads the driver’s inputs and transmits the commands |
 
 ## System features
 
@@ -45,9 +51,11 @@ The fourth PCB sits in the [charging dock](#charging-dock). It monitors the batt
 
 The controller PCB carries the Arduino Nano-compatible ATmega microcontroller, both joysticks, switches and pushbuttons. The external antenna and speaker are integrated into the enclosure so the driver can keep both hands on the controls.
 
-| Control layout | Populated board |
-| --- | --- |
-| [![Top view with joystick axes, toggle switches and pushbuttons](images/controller-top.webp)](images/controller-top.webp) | [![Angled view of the controller PCB with joysticks and radio antenna](images/controller-angle.webp)](models/controller-pcb.stl) |
+| Controller face | Battery compartment | Controller PCB |
+| --- | --- | --- |
+| [![Controller front view with two sticks and antenna](images/presentation/controller-front.webp)](models/controller.stl) | [![Rear CAD view of the controller battery compartment](images/presentation/controller-battery-bay.webp)](images/presentation/controller-battery-bay.webp) | [![Controller PCB showing the local inputs and connectors](images/presentation/controller-pcb.webp)](models/controller-pcb.stl) |
+
+[![Perspective CAD view of the controller enclosure](images/presentation/controller-assembly.webp)](models/controller.stl)
 
 [Rotate the assembled controller](models/controller.stl) · [Rotate the controller PCB](models/controller-pcb.stl)
 
@@ -55,21 +63,49 @@ The controller PCB carries the Arduino Nano-compatible ATmega microcontroller, b
 
 In the chassis view above, the easiest way to identify the upper receiver board is its pair of seven-segment displays beside the radio. The microSD interface sits behind them. Directly underneath, the MachXO2 board carries the motor power stages. In the board view below, the motor-phase terminals run along both edges.
 
-| Receiver PCB · connector layout | Receiver PCB · assembled |
+| Receiver PCB · front | Receiver PCB · back |
 | --- | --- |
-| [![Receiver from above with the two displays, microSD socket, radio and antenna connector](images/receiver-top.webp)](images/receiver-top.webp) | [![Assembled receiver in perspective, showing the radio daughterboard and power components](images/receiver-angle.webp)](models/receiver-pcb.stl) |
+| [![Receiver PCB front with two seven-segment displays and microSD socket](images/presentation/receiver-pcb-front.webp)](models/receiver-pcb.stl) | [![Receiver PCB back showing connectors and routing](images/presentation/receiver-pcb-back.webp)](images/presentation/receiver-pcb-back.webp) |
 
-[![FPGA motor-control board with power devices along both edges, motor-phase terminals and JTAG header](images/fpga-board.webp)](models/fpga-pcb.stl)
+| FPGA PCB · front | FPGA PCB · back |
+| --- | --- |
+| [![Front of the FPGA motor-control PCB with power stages along the edges](images/presentation/fpga-pcb-top.webp)](models/fpga-pcb.stl) | [![Back of the FPGA motor-control PCB showing routing and pads](images/presentation/fpga-pcb-bottom.webp)](images/presentation/fpga-pcb-bottom.webp) |
 
 [Inspect the receiver in 3D](models/receiver-pcb.stl) · [Inspect the FPGA board in 3D](models/fpga-pcb.stl)
 
+## Electronics simulations
+
+These images come from the project presentation. The **10 A** and **5 A** labels identify the scenarios shown there. They are **simulation conditions, not measured currents or hardware qualification results**. The repository includes the screenshots, not the original simulation projects.
+
+| FPGA motor-control PCB · 10 A scenario | Alternate view of the same scenario |
+| --- | --- |
+| [![FPGA motor-control PCB simulation, first view, from the 10 A slide](images/presentation/fpga-power-simulation-front.webp)](images/presentation/fpga-power-simulation-front.webp) | [![FPGA motor-control PCB simulation, second view, from the 10 A slide](images/presentation/fpga-power-simulation-back.webp)](images/presentation/fpga-power-simulation-back.webp) |
+
+**Charging PCB · 5 A scenario in the presentation**
+
+[![Charger PCB simulation screenshot from the 5 A slide](images/presentation/charger-power-simulation.webp)](images/presentation/charger-power-simulation.webp)
+
 ## Charging dock
 
-| Enclosure and controls | Charger PCB |
-| --- | --- |
-| [![Dock marked 100 W 4S with four buttons and an OLED window](images/dock.webp)](models/charger.stl) | [![Charger board with terminal blocks, USB-C connector and battery connections](images/charger-board.webp)](models/charger-pcb.stl) |
+| Dock enclosure | Dock interior | Charging PCB |
+| --- | --- | --- |
+| [![4S charging dock with four buttons and display window](images/presentation/dock-assembly.webp)](models/charger.stl) | [![Charging dock CAD render with the enclosure open](images/presentation/dock-interior.webp)](images/presentation/dock-interior.webp) | [![Charging PCB showing USB-C and the terminal blocks](images/presentation/charger-pcb.webp)](models/charger-pcb.stl) |
 
 The **100 W** marking corresponds to the **20 V × 5 A input rating**. The OLED lets the operator check the battery at the dock while it charges.
+
+## Charger OLED interface
+
+The presentation shows the welcome screen, the menu with charging off, and the menu with charging controls available. The **Data** pages show input voltage (VBUS), battery voltage, and current. A separate screen shows the charging-speed setting.
+
+| Welcome | Charging off | Charging menu |
+| --- | --- | --- |
+| [![OLED welcome screen displaying Benvenuti and Welcome](images/presentation/oled-welcome.webp)](images/presentation/oled-welcome.webp) | [![OLED menu showing Data and State OFF](images/presentation/oled-output-off.webp)](images/presentation/oled-output-off.webp) | [![OLED menu showing charging speed and Data](images/presentation/oled-charging-menu.webp)](images/presentation/oled-charging-menu.webp) |
+
+| Voltage data | Current and input voltage | Charge-speed setting | Summary |
+| --- | --- | --- | --- |
+| [![OLED showing VBUS and battery voltage](images/presentation/oled-voltage-data.webp)](images/presentation/oled-voltage-data.webp) | [![OLED showing current and VBUS voltage](images/presentation/oled-current-data.webp)](images/presentation/oled-current-data.webp) | [![OLED showing a charge-speed setting of 60 percent](images/presentation/oled-speed-setting.webp)](images/presentation/oled-speed-setting.webp) | [![OLED summary with VBUS, current, charging state and battery voltage](images/presentation/oled-summary.webp)](images/presentation/oled-summary.webp) |
+
+Values shown on the screens are examples from the presentation.
 
 ## Expansion and planned software
 
