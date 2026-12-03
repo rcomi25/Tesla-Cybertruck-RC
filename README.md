@@ -4,9 +4,9 @@ I designed the 3D models and wrote the code for this radio-controlled Cybertruck
 
 **[Watch the V1 prototype](https://github.com/user-attachments/assets/165a9261-d80f-4ecc-b4b2-d489e3054828)** · **[Rotate the V2 car in 3D](v2/models/car.stl)** · **[Follow a V2 drive command](v2/README.md#from-joystick-to-wheel)** · **[See the PCB simulations](v2/README.md#electronics-simulations)** · **[Explore the charger UI](v2/README.md#charger-oled-interface)**
 
-| The V2 Cybertruck | Front axle and steering |
+| The V2 Cybertruck | Inside the V2 chassis |
 | --- | --- |
-| [![Cybertruck body, wheels and roof antenna](v2/images/car.webp)](v2/models/car.stl) | [![Front axle assembly, with the servo, steering rack and wheels](v2/images/presentation/front-axle.webp)](v2/README.md#mechanical-design) |
+| [![Cybertruck body, wheels and roof antenna](v2/images/car.webp)](v2/models/car.stl) | [![V2 chassis with the body removed, showing the stacked electronics and suspension](v2/images/chassis.webp)](v2/images/chassis.webp) |
 
 ## Driving and charging
 
