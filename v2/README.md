@@ -2,7 +2,7 @@
 
 [Project overview](../README.md) · [V1 prototype](../v1/README.md) · [CAD downloads](#explore-the-cad)
 
-I designed the car, controller and charging dock as three assemblies. Four custom PCBs share the work of radio communication, motor control and charging. I created the 3D models and wrote the project code without generative AI.
+I designed the car, controller and charging dock as three assemblies. I designed all four custom PCBs in Altium Designer. The boards share the work of radio communication, motor control and charging. I created the 3D models and wrote the project code without generative AI.
 
 [![V2 chassis with body removed, showing the front light strip, steering gear, stacked electronics and suspension](images/chassis.webp)](images/chassis.webp)
 
@@ -19,6 +19,15 @@ flowchart TD
 ```
 
 The fourth PCB sits in the [charging dock](#charging-dock). It monitors the battery during charging and shows its status on the OLED. During driving, feedback comes from the handheld speaker, so I can hear a drive-mode change while keeping my eyes on the car.
+
+## PCB design
+
+| Board | Copper layers | Role |
+| --- | ---: | --- |
+| [Main FPGA board](#vehicle-electronics) | 6 | Lattice MachXO2 motor and steering control board |
+| [Charging board](#charging-dock) | 4 | 4S charging dock with USB-C Power Delivery input |
+| [Vehicle receiver board](#vehicle-electronics) | 2 | Receives nRF24L01 radio commands and passes them to the FPGA |
+| [Handheld controller board](#handheld-controller) | 2 | Reads the driver’s inputs and transmits the commands |
 
 ## System features
 
