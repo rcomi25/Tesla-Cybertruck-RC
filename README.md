@@ -1,6 +1,6 @@
 # Tesla Cybertruck RC
 
-I’m Riccardo Comi. I designed the 3D models and wrote the code for this radio-controlled Cybertruck, its handheld controller and its charging dock. The project grew from a working prototype into a second-generation system with **four custom PCBs**. On the V2 car, an nRF24L01 receiver takes the driver’s commands and a Lattice MachXO2 FPGA controls four brushless motors and the steering servo.
+I’m Riccardo Comi. I designed the 3D models and wrote the code for this radio-controlled Cybertruck, its handheld controller and its charging dock. The project grew from a working prototype into a second-generation system with **four custom PCBs** that I designed in Altium Designer. The [V2 board breakdown](v2/README.md#pcb-design) covers the 6-layer FPGA board, the 4-layer charging board, and the two 2-layer boards. On the V2 car, an nRF24L01 receiver takes the driver’s commands and a Lattice MachXO2 FPGA controls four brushless motors and the steering servo.
 
 **[Watch the V1 prototype](https://github.com/user-attachments/assets/165a9261-d80f-4ecc-b4b2-d489e3054828)** · **[Rotate the V2 car in 3D](v2/models/car.stl)** · **[Follow a V2 drive command](v2/README.md#from-joystick-to-wheel)**
 
