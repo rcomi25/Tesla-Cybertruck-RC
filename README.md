@@ -8,7 +8,11 @@ I designed the 3D models and wrote the code for this radio-controlled Cybertruck
 | --- | --- |
 | [![Cybertruck body, wheels and roof antenna](v2/images/car.webp)](v2/models/car.stl) | [![V2 chassis with the body removed, showing the stacked electronics and suspension](v2/images/chassis.webp)](v2/images/chassis.webp) |
 
-**V2 prototype · bench test** · [Watch the 14-second silent clip](v2/media/v2-bench-test.mp4)
+**V2 prototype · bench test**
+
+![Silent 14-second demo of the exposed Cybertruck chassis and bench power supply](v2/media/v2-bench-preview.gif)
+
+[Download the MP4](https://raw.githubusercontent.com/rcomi25/Tesla-Cybertruck-RC/main/v2/media/v2-bench-test.mp4)
 
 ## Driving and charging
 
