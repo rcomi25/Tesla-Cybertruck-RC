@@ -10,9 +10,9 @@ I designed the 3D models and wrote the code for this radio-controlled Cybertruck
 
 **V2 prototype · bench test**
 
-![Silent 14-second demo of the exposed Cybertruck chassis and bench power supply](v2/media/v2-bench-preview.gif)
+![Silent 14-second bench test with a close-up of the spinning front wheel](https://raw.githubusercontent.com/rcomi25/Tesla-Cybertruck-RC/main/v2/media/v2-bench-preview.gif?v=2)
 
-[Download the MP4](https://raw.githubusercontent.com/rcomi25/Tesla-Cybertruck-RC/main/v2/media/v2-bench-test.mp4)
+[Download the MP4](https://raw.githubusercontent.com/rcomi25/Tesla-Cybertruck-RC/main/v2/media/v2-bench-test.mp4?v=2)
 
 ## Driving and charging
 
