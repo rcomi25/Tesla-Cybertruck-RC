@@ -8,6 +8,8 @@ I designed the 3D models and wrote the code for this radio-controlled Cybertruck
 | --- | --- |
 | [![Cybertruck body, wheels and roof antenna](v2/images/car.webp)](v2/models/car.stl) | [![V2 chassis with the body removed, showing the stacked electronics and suspension](v2/images/chassis.webp)](v2/images/chassis.webp) |
 
+**V2 prototype · bench test** · [Watch the 14-second silent clip](v2/media/v2-bench-test.mp4)
+
 ## Driving and charging
 
 The two joysticks control throttle and steering. From the handheld unit I can arm or disable the motors and select four-wheel or two-wheel drive. A speaker confirms the selection while I watch the car. I verified the V2 radio link at **100 m**. The front NeoPixel strip also runs a light show.
